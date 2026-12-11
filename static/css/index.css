@@ -1,0 +1,225 @@
+/* Styles adapted from the Nerfies project page (CC BY-SA 4.0). */
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+}
+
+.publication-title,
+.title,
+.subtitle {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-title {
+  font-size: 2.6rem !important;
+  line-height: 1.25 !important;
+}
+
+.ohcam {
+  font-variant: small-caps;
+  font-weight: 700;
+  color: #1f77b4; /* OHCAM blue, matches the plots */
+}
+
+.publication-authors {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-authors a {
+  color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+  text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.publication-venue {
+  color: #555;
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.publication-links {
+  margin-top: 0.5rem;
+}
+
+.link-block a {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+/* Buttons whose target is still a TODO. Remove the is-todo class once linked. */
+.button.is-todo {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hero.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+.teaser-image {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.teaser .subtitle {
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+/* Video */
+.publication-video {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%;
+  overflow: hidden;
+  border-radius: 10px !important;
+}
+
+.publication-video iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  aspect-ratio: 16 / 9;
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  background: #fafafa;
+  color: #888;
+}
+
+/* Figures */
+.figure {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.figure-medium {
+  max-width: 760px;
+}
+
+.figure.legend {
+  max-width: 900px;
+  margin-bottom: 0.5rem;
+}
+
+.caption {
+  color: #555;
+  font-size: 0.95rem;
+  margin: 0.75rem auto 2rem;
+  text-align: justify;
+}
+
+.caption.has-text-centered {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.method-cards {
+  margin-bottom: 1.5rem;
+}
+
+.method-cards .box {
+  height: 100%;
+}
+
+.method-cards .title .icon {
+  color: #1f77b4;
+  margin-right: 0.25rem;
+}
+
+/* Plots share a height but differ in width (only Satellite has a y-axis label),
+   so each one grows in proportion to its pixel width. */
+.efficiency-grid {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.efficiency-grid img {
+  flex: 850 1 0;
+  min-width: 0;
+  height: auto;
+}
+
+.efficiency-grid img.with-ylabel {
+  flex-grow: 1152;
+}
+
+@media screen and (max-width: 768px) {
+  .publication-title {
+    font-size: 1.9rem !important;
+  }
+  .efficiency-grid {
+    overflow-x: auto;
+  }
+  .efficiency-grid img {
+    flex-basis: 110px;
+  }
+  .efficiency-grid img.with-ylabel {
+    flex-basis: 149px;
+  }
+}
+
+/* Results table */
+.results-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.results-table th,
+.results-table td {
+  text-align: center !important;
+  white-space: nowrap;
+}
+
+.results-table th:first-child,
+.results-table td:first-child {
+  text-align: left !important;
+}
+
+.results-table small {
+  color: #888;
+}
+
+.results-table .ours {
+  background: rgba(31, 119, 180, 0.08);
+}
+
+/* BibTeX */
+.bibtex-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.bibtex-header .title {
+  margin-bottom: 0.75rem;
+}
+
+#BibTeX pre {
+  white-space: pre-wrap;
+}
+
+.footer .icon-link {
+  font-size: 25px;
+  color: #000;
+}

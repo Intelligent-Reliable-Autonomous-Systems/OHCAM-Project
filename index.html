@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OHCAM: online learning of action models with conditional and quantified effects via uncertainty-guided exploration.">
+  <meta name="keywords" content="OHCAM, action model learning, conditional effects, quantified effects, active learning, planning, PDDL, robotics">
+
+  <meta property="og:title" content="OHCAM: Learning Action Models with Conditional and Quantified Effects via Uncertainty-Guided Exploration">
+  <meta property="og:description" content="An online approach for learning expressive action models from limited, noisy interactions.">
+  <meta property="og:image" content="https://jeffjewett27.github.io/OHCAM/static/images/overview.png">
+  <meta property="og:url" content="https://jeffjewett27.github.io/OHCAM">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <title>OHCAM: Learning Action Models with Conditional and Quantified Effects via Uncertainty-Guided Exploration</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+
+  <script defer src="./static/js/index.js"></script>
+</head>
+<body>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            <span class="ohcam">OHCAM</span>: Learning Action Models with Conditional and Quantified Effects via Uncertainty-Guided Exploration
+          </h1>
+
+          <!-- TODO: wrap names in <a href="..."> once personal pages are decided. -->
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Jeffrey Jewett,</span>
+            <span class="author-block">William Solow,</span>
+            <span class="author-block">Sandhya Saisubramanian</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Oregon State University</span>
+          </div>
+
+          <div class="is-size-5 publication-venue">
+            <span class="author-block">Accepted to AAAI 2027</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark is-todo">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2608.30955" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#video" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-youtube"></i></span>
+                  <span>Video</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/Intelligent-Reliable-Autonomous-Systems/OHCAM" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TEASER ============================== -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <!-- TODO: swap the figure for a teaser video when available:
+      <video id="teaser" autoplay muted loop playsinline width="100%">
+        <source src="./static/videos/teaser.mp4" type="video/mp4">
+      </video>
+      -->
+      <img src="./static/images/overview.png" alt="Overview of online conditional action model learning on the SpongeWorld task" class="teaser-image">
+      <h2 class="subtitle has-text-centered">
+        <span class="ohcam">OHCAM</span> explores uncertain actions online, infers <em>when</em> effects occur
+        (conditional) and <em>which other objects</em> they touch (quantified), then plans with the learned
+        model to move the can before wiping the plate with the clean sponge.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ABSTRACT ============================== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Accurate action models are critical for effective planning. Existing action-model learning methods
+            largely assume simple action representations or become computationally intractable when learning
+            conditional and quantified effects. We present Online Hypothesis-Driven Conditional Action Model
+            Learning (OHCAM), an online approach for learning action models with conditional and quantified
+            effects from limited interactions with the environment. OHCAM maintains a belief over hypothesized
+            action models and actively selects informative actions to reduce uncertainty by maximizing
+            disagreement among competing hypotheses, while being robust to noisy observations.
+          </p>
+          <p>
+            To enable scalability, OHCAM begins with a small set of simple action model hypotheses and expands to
+            more complex conditions only when the current hypotheses become inconsistent with the data.
+            Experiments on six benchmark planning domains demonstrate that OHCAM is sample efficient in learning
+            action models that solve substantially more tasks than baselines, even with observation noise. We
+            validate OHCAM on two tasks using a Kinova Gen3 robot, demonstrating the real-world applicability of
+            our approach.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================== VIDEO ============================== -->
+    <div class="columns is-centered has-text-centered" id="video">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Video</h2>
+        <!-- TODO: replace the placeholder with the video embed, e.g.
+        <div class="publication-video">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID?rel=0&amp;showinfo=0"
+                  frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+        -->
+        <div class="video-placeholder">
+          <span class="icon is-large"><i class="fas fa-film fa-2x"></i></span>
+          <p>Robot data collection and evaluation video coming soon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== METHOD ============================== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered">Method</h2>
+
+        <img src="./static/images/method.png" alt="OHCAM system diagram" class="figure">
+        <p class="caption">
+          OHCAM with four hypotheses in a blocks domain: <i>h</i><sub>1</sub> predicts the blue block will move,
+          <i>h</i><sub>2</sub> and <i>h</i><sub>3</sub> predict both blocks will move, and <i>h</i><sub>4</sub>
+          predicts a failure. OHCAM imagines trajectory rollouts under its current belief and executes the action
+          with the highest predictive disagreement. Observing that both blocks move, the posterior shifts toward
+          <i>h</i><sub>2</sub> and <i>h</i><sub>3</sub>, while <i>h</i><sub>1</sub> is reduced but not
+          eliminated. A more complex hypothesis replaces <i>h</i><sub>4</sub> to maintain diversity.
+        </p>
+
+        <div class="columns method-cards">
+          <div class="column">
+            <div class="box">
+              <h3 class="title is-5"><span class="icon"><i class="fas fa-sitemap"></i></span> Dynamic Hypothesis Expansion</h3>
+              <p>
+                OHCAM keeps a belief over a compact set of candidate effect conditions, scored with a
+                soft-consistency likelihood that tolerates noisy observations. A branch-and-bound search starts
+                from simple hypotheses and expands to more complex conditions only when the data supports it.
+                This avoids enumerating the combinatorial hypothesis space and needs no preset limit on
+                condition complexity.
+              </p>
+            </div>
+          </div>
+          <div class="column">
+            <div class="box">
+              <h3 class="title is-5"><span class="icon"><i class="fas fa-compass"></i></span> Belief-Guided Exploration</h3>
+              <p>
+                To learn from few samples, OHCAM picks actions that maximize disagreement among plausible
+                hypotheses (BALD). Informative states may be several steps away, so OHCAM plans over imagined
+                rollouts under posterior-sampled models and scores each trajectory by its cumulative expected
+                information gain.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="title is-4">Quantified Effects</h3>
+        <div class="columns is-vcentered">
+          <div class="column is-5">
+            <img src="./static/images/uqv_graph.png" alt="State graph used to propose universally quantified variables" class="figure">
+          </div>
+          <div class="column">
+            <div class="content has-text-justified">
+              <p>
+                Actions often affect objects that are not among their parameters, like the soda can knocked
+                off the plate. OHCAM explains these effects with <em>universally quantified variables</em>. It
+                builds a graph over the observed state and proposes candidate variable sets that connect each
+                affected object to the action's parameters, trying the simplest first. If an action that is
+                meant to move <code>red</code> and <code>blue</code> also moves <code>purple</code>, OHCAM
+                proposes quantified variables that link <code>purple</code> to <code>{red, blue}</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SIMULATION RESULTS ============================== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Simulation Results</h2>
+    <div class="content has-text-justified">
+      <p>
+        We evaluate on six benchmark planning domains with conditional and quantified effects (Satellite,
+        Briefcase, Miconic, Maintenance, CityCar, and Nurikabe). We compare against LAMP, Conditional-SAM,
+        Cluster&amp;Intersect, and OLAM. Each method gets up to one hour per domain, and learned models are
+        evaluated on harder, unseen tasks using Fast Downward.
+      </p>
+    </div>
+
+    <h3 class="title is-4">Task Completion</h3>
+    <div class="table-container">
+      <table class="table is-fullwidth is-hoverable results-table">
+        <thead>
+          <tr>
+            <th>Domain</th>
+            <th class="ours">OHCAM</th>
+            <th>OLAM</th>
+            <th>Cond-SAM</th>
+            <th>C&amp;I</th>
+            <th>LAMP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Satellite</td>   <td class="ours">96.0 <small>± 4.9</small></td>          <td>20.0 <small>± 40.0</small></td><td><b>100.0</b> <small>± 0.0</small></td><td>98.0 <small>± 4.0</small></td>       <td>0.0 <small>± 0.0</small></td></tr>
+          <tr><td>Maintenance</td> <td class="ours"><b>100.0</b> <small>± 0.0</small></td>  <td>0.0 <small>± 0.0</small></td>  <td>98.0 <small>± 4.0</small></td>         <td>0.0 <small>± 0.0</small></td>        <td>0.0 <small>± 0.0</small></td></tr>
+          <tr><td>Briefcase</td>   <td class="ours"><b>100.0</b> <small>± 0.0</small></td>  <td>0.0 <small>± 0.0</small></td>  <td>60.0 <small>± 48.9</small></td>        <td>0.0 <small>± 0.0</small></td>        <td>0.0 <small>± 0.0</small></td></tr>
+          <tr><td>Miconic</td>     <td class="ours"><b>100.0</b> <small>± 0.0</small></td>  <td>0.0 <small>± 0.0</small></td>  <td>82.0 <small>± 14.7</small></td>        <td><b>100.0</b> <small>± 0.0</small></td><td>0.0 <small>± 0.0</small></td></tr>
+          <tr><td>CityCar</td>     <td class="ours"><b>70.0</b> <small>± 30.0</small></td>  <td>0.0 <small>± 0.0</small></td>  <td>10.0 <small>± 15.5</small></td>        <td>0.0 <small>± 0.0</small></td>        <td>—</td></tr>
+          <tr><td>Nurikabe</td>    <td class="ours"><b>96.0</b> <small>± 8.0</small></td>   <td>0.0 <small>± 0.0</small></td>  <td>0.0 <small>± 0.0</small></td>          <td>10.0 <small>± 0.0</small></td>       <td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">
+      Task completion rate (%) over 10 evaluation problems per domain, mean ± std over five trials of 100
+      actions each. OHCAM and OLAM learn online; offline methods use expert data. — means the method always
+      timed out within the one-hour budget.
+    </p>
+
+    <h3 class="title is-4">Sample Efficiency</h3>
+    <img src="./static/images/efficiency_legend.png" alt="Legend: color shows the learning approach, line style shows the data source" class="figure legend">
+    <div class="efficiency-grid">
+      <img src="./static/images/eff_satellite.png" class="with-ylabel" alt="Satellite sample efficiency">
+      <img src="./static/images/eff_miconic.png"     alt="Miconic sample efficiency">
+      <img src="./static/images/eff_briefcase.png"   alt="Briefcase sample efficiency">
+      <img src="./static/images/eff_maintenance.png" alt="Maintenance sample efficiency">
+      <img src="./static/images/eff_citycar.png"     alt="CityCar sample efficiency">
+      <img src="./static/images/eff_nurikabe.png"    alt="Nurikabe sample efficiency">
+    </div>
+    <p class="caption">
+      Problems solved versus number of actions. Color shows the approach and line type shows the data source;
+      shading shows standard deviation. Within 100 actions, OHCAM matches models trained on expert
+      demonstrations. Baselines trained on OHCAM-collected data also outperform the same baselines trained on
+      random data.
+    </p>
+
+    <h3 class="title is-4">Robustness to Noise</h3>
+    <div class="columns is-vcentered">
+      <div class="column is-6">
+        <img src="./static/images/noise.png" alt="Relative task completion rate under increasing observation noise" class="figure">
+      </div>
+      <div class="column">
+        <div class="content has-text-justified">
+          <p>
+            We randomly corrupt observed atoms i.i.d. at rates from 0 to 40% and report task completion relative
+            to the noiseless case, averaged over the six domains (250 samples). OHCAM keeps <b>85%</b> of its
+            success at 10% noise. The baselines struggle because they learn conditions by strict logical
+            induction, so a single bad observation can rule out the correct hypothesis.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ROBOT RESULTS ============================== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Robot Experiments</h2>
+    <div class="content has-text-justified">
+      <p>
+        We validate OHCAM on a Kinova Gen3 7-DoF arm with an Intel RealSense D435i camera and SAM&nbsp;3 for
+        perception. Two new domains contain effects that a human designer could easily miss.
+        In <b>MagnetBlocks</b>, magnetic blocks stick together when stacked.
+        In <b>SpongeWorld</b>, wiping with a dirty sponge makes the plate worse, and wiping knocks off anything
+        sitting on the plate. OHCAM collects 250 actions online in each domain despite about 5% perception and
+        execution noise.
+      </p>
+    </div>
+
+    <img src="./static/images/hardware_solve_rate.png" alt="Task completion rate on the two hardware tasks" class="figure figure-medium">
+    <p class="caption">
+      Task completion rate on 10 MagnetBlocks and 5 SpongeWorld evaluation tasks, with example start (top) and
+      goal (bottom) configurations. OHCAM solves every task. The naïve model without conditional effects solves
+      30% and 20%, and the baselines are derailed by noise in the data.
+    </p>
+
+    <div class="columns">
+      <div class="column">
+        <img src="./static/images/magnetblocks.png" alt="Data collection in MagnetBlocks" class="figure">
+        <p class="caption has-text-centered">MagnetBlocks data collection</p>
+      </div>
+      <div class="column">
+        <img src="./static/images/spongeworld.png" alt="Data collection in SpongeWorld" class="figure">
+        <p class="caption has-text-centered">SpongeWorld data collection</p>
+      </div>
+    </div>
+    <p class="caption">
+      Data collection viewed through the perception camera. Both frames show an unmodeled conditional effect.
+    </p>
+  </div>
+</section>
+
+<!-- ============================== BIBTEX ============================== -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="button is-small is-rounded" id="copy-bibtex" type="button">
+        <span class="icon"><i class="far fa-copy"></i></span><span>Copy</span>
+      </button>
+    </div>
+    <!-- TODO: update with volume/pages once the proceedings are out. -->
+    <pre><code id="bibtex-text">@inproceedings{jewett2027ohcam,
+  title     = {Learning Action Models with Conditional and Quantified Effects via Uncertainty-Guided Exploration},
+  author    = {Jewett, Jeffrey and Solow, William and Saisubramanian, Sandhya},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            This work was supported in part by NSF award 2543646 and DARPA TIAMAT grant HR0011-24-9-0423.
+          </p>
+          <p>
+            This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+            It is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page template.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
